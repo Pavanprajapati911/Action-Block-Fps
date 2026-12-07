@@ -1,0 +1,1168 @@
+[gd_scene format=3 uid="uid://d1c186gm3i5eq"]
+
+[ext_resource type="Script" uid="uid://bl1apm0i8k4a3" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Material" path="res://resources/materials/mat_checker_light.tres" id="3_light"]
+[ext_resource type="Material" path="res://resources/materials/mat_checker_dark.tres" id="4_dark"]
+[ext_resource type="Material" path="res://resources/materials/mat_checker_cover.tres" id="5_cover"]
+[ext_resource type="Material" path="res://resources/materials/mat_checker_alcove.tres" id="6_alcove"]
+[ext_resource type="Material" path="res://resources/materials/mat_white_door.tres" id="7_door"]
+[ext_resource type="Material" path="res://resources/materials/mat_metal_ladder.tres" id="8_metal"]
+[ext_resource type="Material" path="res://resources/materials/mat_glass_railing.tres" id="9_glass"]
+[ext_resource type="Material" path="res://resources/materials/mat_dark_metal.tres" id="10_darkmetal"]
+[ext_resource type="PackedScene" path="res://scenes/props/proto_car.tscn" id="11_car"]
+[ext_resource type="PackedScene" path="res://scenes/props/climb_ladder.tscn" id="12_ladder"]
+[ext_resource type="PackedScene" path="res://scenes/props/mannequin_target.tscn" id="13_mannequin"]
+[ext_resource type="Material" path="res://resources/materials/mat_checker_balcony_light.tres" id="14_balc_light"]
+[ext_resource type="Material" path="res://resources/materials/mat_checker_balcony_dark.tres" id="15_balc_dark"]
+[ext_resource type="PackedScene" path="res://scenes/props/interact_door.tscn" id="16_door"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/back_lobby_room.tscn" id="17_lobby"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_room"]
+sky_top_color = Color(0.76, 0.78, 0.82, 1)
+sky_horizon_color = Color(0.84, 0.86, 0.88, 1)
+ground_bottom_color = Color(0.28, 0.29, 0.31, 1)
+ground_horizon_color = Color(0.62, 0.64, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky_room"]
+sky_material = SubResource("ProceduralSkyMaterial_room")
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 2
+sky = SubResource("Sky_room")
+ambient_light_source = 2
+ambient_light_color = Color(0.68, 0.70, 0.73, 1)
+ambient_light_energy = 0.44
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 1.6
+glow_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape_main_floor"]
+size = Vector3(26.6, 1.0, 28.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_main_floor"]
+size = Vector3(26.6, 1.0, 28.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_side_wall"]
+size = Vector3(1.0, 22.0, 28.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side_wall"]
+size = Vector3(1.0, 22.0, 28.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_rear_wall"]
+size = Vector3(26.6, 22.0, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rear_wall"]
+size = Vector3(26.6, 22.0, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_back_lower_side"]
+size = Vector3(12.38, 11.8, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back_lower_side"]
+size = Vector3(12.38, 11.8, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_back_lower_sill"]
+size = Vector3(1.84, 0.96, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back_lower_sill"]
+size = Vector3(1.84, 0.96, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_back_lower_above"]
+size = Vector3(1.84, 8.48, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back_lower_above"]
+size = Vector3(1.84, 8.48, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_back_upper"]
+size = Vector3(26.6, 6.6, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back_upper"]
+size = Vector3(26.6, 6.6, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_back_flank"]
+size = Vector3(10.5, 3.6, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back_flank"]
+size = Vector3(10.5, 3.6, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_alcove_slab"]
+size = Vector3(6.2, 0.4, 5.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_alcove_slab"]
+size = Vector3(6.2, 0.4, 5.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_alcove_back"]
+size = Vector3(6.2, 4.0, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_alcove_side"]
+size = Vector3(0.4, 4.0, 5.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_alcove_rail_l"]
+size = Vector3(1.30, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_alcove_rail_r"]
+size = Vector3(3.48, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_alcove_post"]
+size = Vector3(0.08, 0.92, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape_fort_base"]
+size = Vector3(9.0, 0.86, 5.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fort_base"]
+size = Vector3(9.0, 0.86, 5.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_fort_lower_deck"]
+size = Vector3(8.96, 0.12, 4.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fort_lower_deck"]
+size = Vector3(8.96, 0.12, 4.96)
+
+[sub_resource type="PrismMesh" id="PrismMesh_ramp"]
+left_to_right = 1.0
+size = Vector3(3.0, 0.98, 3.2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexShape_ramp"]
+points = PackedVector3Array(-1.5, -0.49, -1.6, 1.5, -0.49, -1.6, 1.5, 0.49, -1.6, -1.5, -0.49, 1.6, 1.5, -0.49, 1.6, 1.5, 0.49, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_fort_col"]
+size = Vector3(0.92, 4.46, 0.92)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fort_col"]
+size = Vector3(0.92, 4.46, 0.92)
+
+[sub_resource type="BoxShape3D" id="BoxShape_fort_roof"]
+size = Vector3(9.0, 0.82, 5.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fort_roof"]
+size = Vector3(9.0, 0.82, 5.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_fort_upper_deck"]
+size = Vector3(8.98, 0.14, 4.98)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fort_upper_deck"]
+size = Vector3(8.98, 0.14, 4.98)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ramp_post"]
+size = Vector3(0.44, 0.96, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp_post"]
+size = Vector3(0.44, 0.96, 0.44)
+
+[sub_resource type="BoxShape3D" id="BoxShape_lower_glass"]
+size = Vector3(1.66, 0.84, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lower_glass"]
+size = Vector3(1.66, 0.84, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lower_rail_bar"]
+size = Vector3(1.70, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door_frame"]
+size = Vector3(1.92, 2.46, 0.10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door_panel"]
+size = Vector3(1.68, 2.32, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape_upper_glass_wide"]
+size = Vector3(2.14, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_upper_glass_wide"]
+size = Vector3(2.14, 1.12, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape_upper_glass_mid"]
+size = Vector3(1.72, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_upper_glass_mid"]
+size = Vector3(1.72, 1.12, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape_upper_glass_right"]
+size = Vector3(1.48, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_upper_glass_right"]
+size = Vector3(1.48, 1.12, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape_upper_glass_side"]
+size = Vector3(0.08, 1.12, 4.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_upper_glass_side"]
+size = Vector3(0.05, 1.12, 4.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_upper_post"]
+size = Vector3(0.08, 1.18, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape_left_inner"]
+size = Vector3(2.35, 4.35, 2.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_left_inner"]
+size = Vector3(2.35, 4.35, 2.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape_left_tall"]
+size = Vector3(2.85, 5.35, 3.10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_left_tall"]
+size = Vector3(2.85, 5.35, 3.10)
+
+[sub_resource type="BoxShape3D" id="BoxShape_left_corner"]
+size = Vector3(1.35, 3.10, 1.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_left_corner"]
+size = Vector3(1.35, 3.10, 1.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape_right_lower"]
+size = Vector3(3.15, 3.05, 3.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_right_lower"]
+size = Vector3(3.15, 3.05, 3.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_right_support"]
+size = Vector3(2.55, 3.05, 3.20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_right_support"]
+size = Vector3(2.55, 3.05, 3.20)
+
+[sub_resource type="BoxShape3D" id="BoxShape_right_upper"]
+size = Vector3(3.65, 3.55, 3.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_right_upper"]
+size = Vector3(3.65, 3.55, 3.65)
+
+[sub_resource type="BoxShape3D" id="BoxShape_balcony_floor"]
+size = Vector3(18.2, 0.56, 6.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony_floor"]
+size = Vector3(18.2, 0.56, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_balcony_under"]
+size = Vector3(18.2, 2.66, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony_under"]
+size = Vector3(18.2, 2.66, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_balcony_wing"]
+size = Vector3(8.0, 22.0, 6.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony_wing"]
+size = Vector3(8.0, 22.0, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_balcony_pillar"]
+size = Vector3(0.78, 2.56, 0.78)
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony_pillar"]
+size = Vector3(0.78, 2.56, 0.78)
+
+[sub_resource type="BoxShape3D" id="BoxShape_balcony_beam"]
+size = Vector3(10.6, 0.48, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony_beam"]
+size = Vector3(10.6, 0.48, 0.48)
+
+[sub_resource type="BoxShape3D" id="BoxShape_cover"]
+size = Vector3(2.28, 1.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover"]
+size = Vector3(2.28, 1.08, 0.66)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+bg_color = Color(0.06, 0.08, 0.12, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.78, 0.92, 0.55)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Main" type="Node3D" unique_id=339723509]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=590740302]
+environment = SubResource("Environment_room")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=299058502]
+transform = Transform3D(0.763386, 0.607307, -0.220044, 0, 0.340656, 0.940188, 0.645942, -0.717727, 0.260052, 0, 20, 0)
+light_color = Color(0.98, 0.98, 0.99, 1)
+light_energy = 0.88
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.2
+
+[node name="ArenaLight" type="OmniLight3D" parent="." unique_id=737707732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, -1.5)
+light_color = Color(0.96, 0.97, 1, 1)
+light_energy = 0.28
+omni_range = 32.0
+
+[node name="Arena" type="Node3D" parent="." unique_id=898713909]
+
+[node name="Shell" type="Node3D" parent="Arena"]
+
+[node name="Floor" type="StaticBody3D" parent="Arena/Shell" unique_id=1908287192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/Floor" unique_id=1534163096]
+shape = SubResource("BoxShape_main_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/Floor" unique_id=1782736272]
+mesh = SubResource("BoxMesh_main_floor")
+surface_material_override/0 = ExtResource("3_light")
+
+[node name="LeftWall" type="StaticBody3D" parent="Arena/Shell" unique_id=541546832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 11.0, -0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/LeftWall" unique_id=2097477259]
+shape = SubResource("BoxShape_side_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/LeftWall" unique_id=125814339]
+mesh = SubResource("BoxMesh_side_wall")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="RightWall" type="StaticBody3D" parent="Arena/Shell" unique_id=899721679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 11.0, -0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/RightWall" unique_id=1124529561]
+shape = SubResource("BoxShape_side_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/RightWall" unique_id=1816055424]
+mesh = SubResource("BoxMesh_side_wall")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="RearWall" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.0, 13.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/RearWall"]
+shape = SubResource("BoxShape_rear_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/RearWall"]
+mesh = SubResource("BoxMesh_rear_wall")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallLowerLeft" type="StaticBody3D" parent="Arena/Shell" unique_id=1732681867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.11, 5.9, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallLowerLeft" unique_id=2000756550]
+shape = SubResource("BoxShape_back_lower_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallLowerLeft" unique_id=2020414806]
+mesh = SubResource("BoxMesh_back_lower_side")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallLowerRight" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.11, 5.9, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallLowerRight"]
+shape = SubResource("BoxShape_back_lower_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallLowerRight"]
+mesh = SubResource("BoxMesh_back_lower_side")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallLowerSill" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallLowerSill"]
+shape = SubResource("BoxShape_back_lower_sill")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallLowerSill"]
+mesh = SubResource("BoxMesh_back_lower_sill")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallLowerAboveDoor" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.56, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallLowerAboveDoor"]
+shape = SubResource("BoxShape_back_lower_above")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallLowerAboveDoor"]
+mesh = SubResource("BoxMesh_back_lower_above")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallUpper" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.7, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallUpper"]
+shape = SubResource("BoxShape_back_upper")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallUpper"]
+mesh = SubResource("BoxMesh_back_upper")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallAlcoveLeft" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.05, 13.6, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallAlcoveLeft"]
+shape = SubResource("BoxShape_back_flank")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallAlcoveLeft"]
+mesh = SubResource("BoxMesh_back_flank")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BackWallAlcoveRight" type="StaticBody3D" parent="Arena/Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.05, 13.6, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/Shell/BackWallAlcoveRight"]
+shape = SubResource("BoxShape_back_flank")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/Shell/BackWallAlcoveRight"]
+mesh = SubResource("BoxMesh_back_flank")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="HighAlcove" type="Node3D" parent="Arena"]
+
+[node name="AlcoveFloor" type="StaticBody3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.6, -16.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/HighAlcove/AlcoveFloor"]
+shape = SubResource("BoxShape_alcove_slab")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/HighAlcove/AlcoveFloor"]
+mesh = SubResource("BoxMesh_alcove_slab")
+surface_material_override/0 = ExtResource("6_alcove")
+
+[node name="AlcoveCeiling" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.6, -16.85)
+mesh = SubResource("BoxMesh_alcove_slab")
+surface_material_override/0 = ExtResource("6_alcove")
+
+[node name="AlcoveBack" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.6, -19.35)
+mesh = SubResource("BoxMesh_alcove_back")
+surface_material_override/0 = ExtResource("6_alcove")
+
+[node name="AlcoveLeft" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.02, 13.6, -16.85)
+mesh = SubResource("BoxMesh_alcove_side")
+surface_material_override/0 = ExtResource("6_alcove")
+
+[node name="AlcoveRight" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.02, 13.6, -16.85)
+mesh = SubResource("BoxMesh_alcove_side")
+surface_material_override/0 = ExtResource("6_alcove")
+
+[node name="RailLeft" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.18, 12.64, -14.18)
+mesh = SubResource("BoxMesh_alcove_rail_l")
+surface_material_override/0 = ExtResource("8_metal")
+
+[node name="RailRight" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 12.64, -14.18)
+mesh = SubResource("BoxMesh_alcove_rail_r")
+surface_material_override/0 = ExtResource("8_metal")
+
+[node name="PostGapLeft" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 12.24, -14.18)
+mesh = SubResource("BoxMesh_alcove_post")
+surface_material_override/0 = ExtResource("8_metal")
+
+[node name="PostGapRight" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 12.24, -14.18)
+mesh = SubResource("BoxMesh_alcove_post")
+surface_material_override/0 = ExtResource("8_metal")
+
+[node name="PostRightMid" type="MeshInstance3D" parent="Arena/HighAlcove"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 12.24, -14.18)
+mesh = SubResource("BoxMesh_alcove_post")
+surface_material_override/0 = ExtResource("8_metal")
+
+[node name="HighHangingLadder" parent="Arena/HighAlcove" instance=ExtResource("12_ladder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 7.25, -13.92)
+ladder_height = 5.35
+ladder_width = 0.56
+rung_spacing = 0.30
+
+[node name="CentralStructure" type="Node3D" parent="Arena"]
+
+[node name="LowerBase" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/LowerBase"]
+shape = SubResource("BoxShape_fort_base")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/LowerBase"]
+mesh = SubResource("BoxMesh_fort_base")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="LowerDeckSurface" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/LowerDeckSurface"]
+shape = SubResource("BoxShape_fort_lower_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/LowerDeckSurface"]
+mesh = SubResource("BoxMesh_fort_lower_deck")
+surface_material_override/0 = ExtResource("3_light")
+
+[node name="CenterRamp" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.49, -7.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/CenterRamp"]
+shape = SubResource("ConvexShape_ramp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/CenterRamp"]
+mesh = SubResource("PrismMesh_ramp")
+surface_material_override/0 = ExtResource("3_light")
+
+[node name="ColFrontLeft" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.04, 2.23, -9.46)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/ColFrontLeft"]
+shape = SubResource("BoxShape_fort_col")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/ColFrontLeft"]
+mesh = SubResource("BoxMesh_fort_col")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="ColFrontRight" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.04, 2.23, -9.46)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/ColFrontRight"]
+shape = SubResource("BoxShape_fort_col")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/ColFrontRight"]
+mesh = SubResource("BoxMesh_fort_col")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="ColRearLeft" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.04, 2.23, -13.54)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/ColRearLeft"]
+shape = SubResource("BoxShape_fort_col")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/ColRearLeft"]
+mesh = SubResource("BoxMesh_fort_col")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="ColRearRight" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.04, 2.23, -13.54)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/ColRearRight"]
+shape = SubResource("BoxShape_fort_col")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/ColRearRight"]
+mesh = SubResource("BoxMesh_fort_col")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="UpperRoofSlab" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.06, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperRoofSlab"]
+shape = SubResource("BoxShape_fort_roof")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperRoofSlab"]
+mesh = SubResource("BoxMesh_fort_roof")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="UpperDeckSurface" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.54, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperDeckSurface"]
+shape = SubResource("BoxShape_fort_upper_deck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperDeckSurface"]
+mesh = SubResource("BoxMesh_fort_upper_deck")
+surface_material_override/0 = ExtResource("3_light")
+
+[node name="RampPostLeft" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.80, 1.44, -9.22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/RampPostLeft"]
+shape = SubResource("BoxShape_ramp_post")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/RampPostLeft"]
+mesh = SubResource("BoxMesh_ramp_post")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="RampPostRight" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.80, 1.44, -9.22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/RampPostRight"]
+shape = SubResource("BoxShape_ramp_post")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/RampPostRight"]
+mesh = SubResource("BoxMesh_ramp_post")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="LowerGlassLeft" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.80, 1.42, -9.22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/LowerGlassLeft"]
+shape = SubResource("BoxShape_lower_glass")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/LowerGlassLeft"]
+mesh = SubResource("BoxMesh_lower_glass")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="TopBar" type="MeshInstance3D" parent="Arena/CentralStructure/LowerGlassLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("BoxMesh_lower_rail_bar")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="LowerGlassRight" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.80, 1.42, -9.22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/LowerGlassRight"]
+shape = SubResource("BoxShape_lower_glass")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/LowerGlassRight"]
+mesh = SubResource("BoxMesh_lower_glass")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="TopBar" type="MeshInstance3D" parent="Arena/CentralStructure/LowerGlassRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("BoxMesh_lower_rail_bar")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="LowerDoor" parent="Arena/CentralStructure" instance=ExtResource("16_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -14.05)
+
+[node name="BackLobbyRoom" parent="Arena" instance=ExtResource("17_lobby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -15.0)
+
+[node name="UpperDoorFrame" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.84, -13.94)
+mesh = SubResource("BoxMesh_door_frame")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="UpperDoorPanel" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.77, -13.91)
+mesh = SubResource("BoxMesh_door_panel")
+surface_material_override/0 = ExtResource("7_door")
+
+[node name="UpperGlassFrontL1" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.28, 5.18, -9.12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperGlassFrontL1"]
+shape = SubResource("BoxShape_upper_glass_wide")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperGlassFrontL1"]
+mesh = SubResource("BoxMesh_upper_glass_wide")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="UpperGlassFrontL2" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.10, 5.18, -9.12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperGlassFrontL2"]
+shape = SubResource("BoxShape_upper_glass_wide")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperGlassFrontL2"]
+mesh = SubResource("BoxMesh_upper_glass_wide")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="UpperGlassFrontMid" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 5.18, -9.12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperGlassFrontMid"]
+shape = SubResource("BoxShape_upper_glass_mid")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperGlassFrontMid"]
+mesh = SubResource("BoxMesh_upper_glass_mid")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="UpperGlassFrontR" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.60, 5.18, -9.12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperGlassFrontR"]
+shape = SubResource("BoxShape_upper_glass_right")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperGlassFrontR"]
+mesh = SubResource("BoxMesh_upper_glass_right")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="UpperGlassSideL" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.38, 5.18, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperGlassSideL"]
+shape = SubResource("BoxShape_upper_glass_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperGlassSideL"]
+mesh = SubResource("BoxMesh_upper_glass_side")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="UpperGlassSideR" type="StaticBody3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38, 5.18, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CentralStructure/UpperGlassSideR"]
+shape = SubResource("BoxShape_upper_glass_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CentralStructure/UpperGlassSideR"]
+mesh = SubResource("BoxMesh_upper_glass_side")
+surface_material_override/0 = ExtResource("9_glass")
+
+[node name="UpperPostFL" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.38, 5.20, -9.12)
+mesh = SubResource("BoxMesh_upper_post")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="UpperPostML" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.18, 5.20, -9.12)
+mesh = SubResource("BoxMesh_upper_post")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="UpperPostC" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 5.20, -9.12)
+mesh = SubResource("BoxMesh_upper_post")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="UpperPostLadL" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76, 5.20, -9.12)
+mesh = SubResource("BoxMesh_upper_post")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="UpperPostLadR" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.84, 5.20, -9.12)
+mesh = SubResource("BoxMesh_upper_post")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="UpperPostFR" type="MeshInstance3D" parent="Arena/CentralStructure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.38, 5.20, -9.12)
+mesh = SubResource("BoxMesh_upper_post")
+surface_material_override/0 = ExtResource("10_darkmetal")
+
+[node name="MainLadder" parent="Arena/CentralStructure" instance=ExtResource("12_ladder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.30, 0.0, -8.92)
+ladder_height = 4.66
+ladder_width = 0.64
+rung_spacing = 0.33
+
+[node name="LeftMonoliths" type="Node3D" parent="Arena"]
+
+[node name="LeftBlockInner" type="StaticBody3D" parent="Arena/LeftMonoliths"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 2.175, -11.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/LeftMonoliths/LeftBlockInner"]
+shape = SubResource("BoxShape_left_inner")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/LeftMonoliths/LeftBlockInner"]
+mesh = SubResource("BoxMesh_left_inner")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="LeftBlockTall" type="StaticBody3D" parent="Arena/LeftMonoliths"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65, 2.675, -9.65)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/LeftMonoliths/LeftBlockTall"]
+shape = SubResource("BoxShape_left_tall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/LeftMonoliths/LeftBlockTall"]
+mesh = SubResource("BoxMesh_left_tall")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="LeftCornerPillar" type="StaticBody3D" parent="Arena/LeftMonoliths"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.55, 1.55, -7.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/LeftMonoliths/LeftCornerPillar"]
+shape = SubResource("BoxShape_left_corner")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/LeftMonoliths/LeftCornerPillar"]
+mesh = SubResource("BoxMesh_left_corner")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="RightCubes" type="Node3D" parent="Arena"]
+
+[node name="RightCubeLower" type="StaticBody3D" parent="Arena/RightCubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.45, 1.525, -8.75)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/RightCubes/RightCubeLower"]
+shape = SubResource("BoxShape_right_lower")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/RightCubes/RightCubeLower"]
+mesh = SubResource("BoxMesh_right_lower")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="RightCubeSupport" type="StaticBody3D" parent="Arena/RightCubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.45, 1.525, -11.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/RightCubes/RightCubeSupport"]
+shape = SubResource("BoxShape_right_support")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/RightCubes/RightCubeSupport"]
+mesh = SubResource("BoxMesh_right_support")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="RightCubeUpper" type="StaticBody3D" parent="Arena/RightCubes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.95, 4.825, -10.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/RightCubes/RightCubeUpper"]
+shape = SubResource("BoxShape_right_upper")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/RightCubes/RightCubeUpper"]
+mesh = SubResource("BoxMesh_right_upper")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="SpawnBalcony" type="Node3D" parent="Arena"]
+
+[node name="BalconyFloor" type="StaticBody3D" parent="Arena/SpawnBalcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.92, 10.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/SpawnBalcony/BalconyFloor"]
+shape = SubResource("BoxShape_balcony_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/SpawnBalcony/BalconyFloor"]
+mesh = SubResource("BoxMesh_balcony_floor")
+surface_material_override/0 = ExtResource("14_balc_light")
+
+[node name="BalconyUnderWall" type="StaticBody3D" parent="Arena/SpawnBalcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.33, 11.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/SpawnBalcony/BalconyUnderWall"]
+shape = SubResource("BoxShape_balcony_under")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/SpawnBalcony/BalconyUnderWall"]
+mesh = SubResource("BoxMesh_balcony_under")
+surface_material_override/0 = ExtResource("4_dark")
+
+[node name="BalconyRightWingWall" type="StaticBody3D" parent="Arena/SpawnBalcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 11.0, 10.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/SpawnBalcony/BalconyRightWingWall"]
+shape = SubResource("BoxShape_balcony_wing")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/SpawnBalcony/BalconyRightWingWall"]
+mesh = SubResource("BoxMesh_balcony_wing")
+surface_material_override/0 = ExtResource("15_balc_dark")
+
+[node name="RightPillar" type="StaticBody3D" parent="Arena/SpawnBalcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.81, 4.48, 7.39)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/SpawnBalcony/RightPillar"]
+shape = SubResource("BoxShape_balcony_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/SpawnBalcony/RightPillar"]
+mesh = SubResource("BoxMesh_balcony_pillar")
+surface_material_override/0 = ExtResource("15_balc_dark")
+
+[node name="LeftPillar" type="StaticBody3D" parent="Arena/SpawnBalcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 4.48, 7.39)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/SpawnBalcony/LeftPillar"]
+shape = SubResource("BoxShape_balcony_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/SpawnBalcony/LeftPillar"]
+mesh = SubResource("BoxMesh_balcony_pillar")
+surface_material_override/0 = ExtResource("15_balc_dark")
+
+[node name="LeftRailingBeam" type="StaticBody3D" parent="Arena/SpawnBalcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 4.38, 7.39)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/SpawnBalcony/LeftRailingBeam"]
+shape = SubResource("BoxShape_balcony_beam")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/SpawnBalcony/LeftRailingBeam"]
+mesh = SubResource("BoxMesh_balcony_beam")
+surface_material_override/0 = ExtResource("15_balc_dark")
+
+[node name="ReturnLadder" parent="Arena/SpawnBalcony" instance=ExtResource("12_ladder")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -10.5, 0.0, 6.92)
+ladder_height = 3.26
+ladder_width = 0.62
+rung_spacing = 0.32
+
+[node name="CoverBlocks" type="Node3D" parent="Arena"]
+
+[node name="CoverFront" type="StaticBody3D" parent="Arena/CoverBlocks"]
+transform = Transform3D(0.99863, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.99863, -1.75, 0.54, 0.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CoverBlocks/CoverFront"]
+shape = SubResource("BoxShape_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CoverBlocks/CoverFront"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = ExtResource("5_cover")
+
+[node name="CoverMidLeft" type="StaticBody3D" parent="Arena/CoverBlocks"]
+transform = Transform3D(0.981627, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.981627, -3.45, 0.54, -2.45)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CoverBlocks/CoverMidLeft"]
+shape = SubResource("BoxShape_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CoverBlocks/CoverMidLeft"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = ExtResource("5_cover")
+
+[node name="CoverMidRight" type="StaticBody3D" parent="Arena/CoverBlocks"]
+transform = Transform3D(0.996195, 0, 0.087156, 0, 1, 0, -0.087156, 0, 0.996195, 0.90, 0.54, -2.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arena/CoverBlocks/CoverMidRight"]
+shape = SubResource("BoxShape_cover")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arena/CoverBlocks/CoverMidRight"]
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = ExtResource("5_cover")
+
+[node name="Cars" type="Node3D" parent="Arena"]
+
+[node name="CarFrontRight" parent="Arena/Cars" instance=ExtResource("11_car")]
+transform = Transform3D(0.309017, 0, 0.951057, 0, 1, 0, -0.951057, 0, 0.309017, 3.85, 0.0, 0.55)
+
+[node name="CarFrontLeft" parent="Arena/Cars" instance=ExtResource("11_car")]
+transform = Transform3D(0.559193, 0, 0.829038, 0, 1, 0, -0.829038, 0, 0.559193, -4.95, 0.0, 0.65)
+
+[node name="CarMidLeft" parent="Arena/Cars" instance=ExtResource("11_car")]
+transform = Transform3D(-0.438371, 0, -0.898794, 0, 1, 0, 0.898794, 0, -0.438371, -6.55, 0.0, -4.45)
+
+[node name="BalconyDummies" type="Node3D" parent="Arena"]
+
+[node name="BalconyDummyLeft" parent="Arena/BalconyDummies" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, -1.35, 3.20, 8.75)
+pose_mode = "fallen_left"
+is_shootable = false
+
+[node name="BalconyDummyEdge" parent="Arena/BalconyDummies" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.990268, 0, -0.139173, 0, 1, 0, 0.139173, 0, 0.990268, 0.95, 3.20, 7.62)
+pose_mode = "fallen_edge"
+is_shootable = false
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="TargetUpperDeck" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.990268, 0, -0.139173, 0, 1, 0, 0.139173, 0, 0.990268, 1.55, 4.61, -10.6)
+pose_mode = "standing_aim"
+
+[node name="TargetLowerChamber" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, -1.05, 0.98, -11.4)
+pose_mode = "standing_guard"
+
+[node name="TargetLeftFlank" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -4.85, 0.0, -7.8)
+pose_mode = "standing_aim"
+
+[node name="TargetRightFlank" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, 4.75, 0.0, -6.2)
+pose_mode = "standing_guard"
+
+[node name="TargetMidLeftA" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, -3.25, 0.0, -0.65)
+pose_mode = "standing_aim"
+
+[node name="TargetMidLeftB" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.970296, 0, -0.241922, 0, 1, 0, 0.241922, 0, 0.970296, -2.15, 0.0, -0.90)
+pose_mode = "standing_guard"
+
+[node name="TargetLobbyRightA" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, 3.65, 0.98, -27.5)
+pose_mode = "standing_aim"
+
+[node name="TargetLobbyRightB" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 4.95, 0.98, -26.2)
+pose_mode = "standing_guard"
+
+[node name="TargetLobbyHallLeft" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, -1.45, 0.98, -32.7)
+pose_mode = "standing_guard"
+
+[node name="TargetLobbyHallRight" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 1.45, 0.98, -32.7)
+pose_mode = "standing_aim"
+
+[node name="TargetLobbyCounter" parent="Targets" instance=ExtResource("13_mannequin")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -6.15, 0.98, -22.2)
+pose_mode = "standing_aim"
+
+[node name="Player" parent="." unique_id=1612268328 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 3.25, 10.6)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=183501701]
+
+[node name="Crosshair" type="Control" parent="HUD" unique_id=834204230]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dot" type="ColorRect" parent="HUD/Crosshair" unique_id=1489674224]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.55, 0.96, 1, 0.95)
+
+[node name="Top" type="ColorRect" parent="HUD/Crosshair" unique_id=119319737]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -14.0
+offset_right = 1.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.92, 0.98, 1, 0.85)
+
+[node name="Bottom" type="ColorRect" parent="HUD/Crosshair" unique_id=353707414]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 6.0
+offset_right = 1.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.92, 0.98, 1, 0.85)
+
+[node name="Left" type="ColorRect" parent="HUD/Crosshair" unique_id=686650399]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.92, 0.98, 1, 0.85)
+
+[node name="Right" type="ColorRect" parent="HUD/Crosshair" unique_id=664572102]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 14.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.92, 0.98, 1, 0.85)
+
+[node name="Hitmarker" type="Control" parent="HUD" unique_id=1006128287]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tick1" type="ColorRect" parent="HUD/Hitmarker" unique_id=689764586]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -9.0
+offset_right = -3.0
+offset_bottom = -7.0
+rotation = 0.785398
+mouse_filter = 2
+color = Color(1, 0.55, 0.2, 1)
+
+[node name="Tick2" type="ColorRect" parent="HUD/Hitmarker" unique_id=563295759]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 15.0
+offset_bottom = -7.0
+rotation = 2.35619
+mouse_filter = 2
+color = Color(1, 0.55, 0.2, 1)
+
+[node name="Tick3" type="ColorRect" parent="HUD/Hitmarker" unique_id=1575851996]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 9.0
+offset_right = -3.0
+offset_bottom = 11.0
+rotation = -0.785398
+mouse_filter = 2
+color = Color(1, 0.55, 0.2, 1)
+
+[node name="Tick4" type="ColorRect" parent="HUD/Hitmarker" unique_id=600794229]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 15.0
+offset_bottom = 11.0
+rotation = -2.35619
+mouse_filter = 2
+color = Color(1, 0.55, 0.2, 1)
+
+[node name="TopLeftPanel" type="PanelContainer" parent="HUD" unique_id=1534225229]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 370.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopLeftPanel" unique_id=1946360734]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopLeftPanel/Margin" unique_id=2040156360]
+layout_mode = 2
+text = "HITS  0   |   TARGETS  0   |   3RD PERSON"
+
+[node name="ControlsHint" type="PanelContainer" parent="HUD" unique_id=970402931]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -54.0
+offset_right = 540.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Margin" type="MarginContainer" parent="HUD/ControlsHint" unique_id=1634662752]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="HUD/ControlsHint/Margin" unique_id=1051008505]
+layout_mode = 2
+text = "WASD Move   |   Shift Sprint   |   Space Jump   |   LMB Shoot   |   RMB Aim   |   Scroll Weapon   |   V View   |   Esc Cursor"
+
+[node name="CursorPrompt" type="PanelContainer" parent="HUD" unique_id=750240977]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.0
+offset_top = 24.0
+offset_right = 135.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Margin" type="MarginContainer" parent="HUD/CursorPrompt" unique_id=1301044729]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 7
+
+[node name="Label" type="Label" parent="HUD/CursorPrompt/Margin" unique_id=837024330]
+layout_mode = 2
+text = "Click anywhere to aim & shoot"
+horizontal_alignment = 1
+
+[node name="RecoilPanel" type="PanelContainer" parent="HUD" unique_id=720291334]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -225.0
+offset_right = -18.0
+offset_bottom = 225.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Margin" type="MarginContainer" parent="HUD/RecoilPanel" unique_id=1909368132]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/RecoilPanel/Margin" unique_id=1009719504]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="HUD/RecoilPanel/Margin/VBox" unique_id=54842047]
+layout_mode = 2
+text = "RECOIL CONTROLS"
+horizontal_alignment = 1

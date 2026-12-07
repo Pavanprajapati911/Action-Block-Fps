@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://resources/materials/mat_checker_car.tres" id="1_car"]
+[ext_resource type="Material" path="res://resources/materials/mat_dark_metal.tres" id="2_dark"]
+[ext_resource type="Material" path="res://resources/materials/mat_car_red_glow.tres" id="3_red"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_body"]
+size = Vector3(1.9, 1.35, 3.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chassis_main"]
+size = Vector3(1.86, 0.56, 2.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fender"]
+size = Vector3(0.24, 0.52, 1.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bumper_front"]
+size = Vector3(1.88, 0.44, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bay_floor"]
+size = Vector3(1.42, 0.14, 1.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bay_back"]
+size = Vector3(1.42, 0.44, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabin"]
+size = Vector3(1.66, 0.56, 1.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_windshield"]
+size = Vector3(1.62, 0.58, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rear_slope"]
+size = Vector3(1.62, 0.54, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hood"]
+size = Vector3(1.66, 0.12, 1.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wheel"]
+size = Vector3(0.34, 0.56, 0.68)
+
+[node name="ProtoCar" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+shape = SubResource("BoxShape_body")
+
+[node name="ChassisMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.58)
+mesh = SubResource("BoxMesh_chassis_main")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="FenderLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81, 0.54, 1.18)
+mesh = SubResource("BoxMesh_fender")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="FenderRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0.54, 1.18)
+mesh = SubResource("BoxMesh_fender")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="FrontBumper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.72)
+mesh = SubResource("BoxMesh_bumper_front")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="BayFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 1.14)
+mesh = SubResource("BoxMesh_bay_floor")
+surface_material_override/0 = ExtResource("3_red")
+
+[node name="BayBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.62)
+mesh = SubResource("BoxMesh_bay_back")
+surface_material_override/0 = ExtResource("3_red")
+
+[node name="Cabin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.45)
+mesh = SubResource("BoxMesh_cabin")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="Windshield" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.788011, 0.615661, 0, -0.615661, 0.788011, 0, 1.07, 0.42)
+mesh = SubResource("BoxMesh_windshield")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="RearSlope" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.829038, -0.559193, 0, 0.559193, 0.829038, 0, 1.05, -1.32)
+mesh = SubResource("BoxMesh_rear_slope")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="HoodHinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.788011, 0.615661, 0, -0.615661, 0.788011, 0, 0.84, 0.62)
+
+[node name="HoodLid" type="MeshInstance3D" parent="HoodHinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.6)
+mesh = SubResource("BoxMesh_hood")
+surface_material_override/0 = ExtResource("1_car")
+
+[node name="WheelFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.28, 1.05)
+mesh = SubResource("BoxMesh_wheel")
+surface_material_override/0 = ExtResource("2_dark")
+
+[node name="WheelFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.28, 1.05)
+mesh = SubResource("BoxMesh_wheel")
+surface_material_override/0 = ExtResource("2_dark")
+
+[node name="WheelRL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.28, -1.05)
+mesh = SubResource("BoxMesh_wheel")
+surface_material_override/0 = ExtResource("2_dark")
+
+[node name="WheelRR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.28, -1.05)
+mesh = SubResource("BoxMesh_wheel")
+surface_material_override/0 = ExtResource("2_dark")
+
+[node name="RedBayGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 1.32)
+light_color = Color(0.95, 0.14, 0.1, 1)
+light_energy = 1.65
+omni_range = 4.2
+omni_attenuation = 1.4
